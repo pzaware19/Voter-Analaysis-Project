@@ -1,39 +1,229 @@
 ---
-title: "homework example"
-author: "Jean Clipperton"
-date: "`r Sys.Date()`"
+title: "Trends in Children Living with Single/Never-Married Parents (1976–2024)"
+author: "Piyush Zaware"
 output:
   github_document:
-    html_preview: TRUE
+    toc: true
+    df_print: default
+    html_preview: false
+  md_document: default
+  knitr:
+  opts_chunk:
+    fig.path: "/Users/piyushzaware/Documents/MACSS/MACSS/final_project_piyush/final-pzaware19/README_files/figure-gfm/"
+    dev: png
+    echo: true
+    fig.width: 7
+    fig.height: 4
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+library(ipumsr)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
 ```
 
-
-```{r opts, echo = FALSE}
-knitr::opts_chunk$set(
-  fig.path = "images/"
-)
+```{r data loading, include=FALSE}
+# Read IPUMS DDI and microdata using relative path
+ddi <- read_ipums_ddi("/Users/piyushzaware/Documents/MACSS/MACSS/final_project_piyush/final-pzaware19/cps_00010.xml")
+data <- read_ipums_micro(ddi)
 ```
 
-## R Markdown
+```{r cleaning, include=FALSE}
+# Extract household head info
+heads <- data %>%
+  filter(PERNUM == 1) %>%
+  select(YEAR, SERIAL,
+         MARST_head = MARST,
+         HISPAN_head = HISPAN,
+         RACE_head   = RACE,
+         EDUC_head   = EDUC)
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
+# Keep children in March ASEC samples under 18
+children <- data %>%
+  filter(
+    YEAR     >= 1976, YEAR <= 2024,
+    MONTH    == 3,
+    ASECFLAG == 1,
+    AGE      < 18,
+    RELATE   == 301
+  ) %>%
+  left_join(heads, by = c("YEAR", "SERIAL")) %>%
+  filter(!is.na(MARST_head), EDUC_head != 999) %>%
+  mutate(
+    race_eth = case_when(
+      HISPAN_head > 0                      ~ "Hispanic",
+      HISPAN_head == 0 & RACE_head == 100 ~ "White (non–Hispanic)",
+      HISPAN_head == 0 & RACE_head == 200 ~ "Black (non–Hispanic)",
+      TRUE                                 ~ NA_character_
+    ),
+    general_educ = EDUC_head %/% 10,
+    dropout      = general_educ < 7,
+    hs_grad      = general_educ == 7,
+    college_deg  = general_educ >= 11,
+    edu_cat = case_when(
+      dropout      ~ "Dropouts",
+      hs_grad      ~ "HS graduate",
+      college_deg  ~ "College degree or more",
+      TRUE         ~ NA_character_
+    )
+  ) %>%
+  filter(!is.na(race_eth), !is.na(edu_cat))
 ```
 
-## Including Plots
+## 1. Research Question
 
-You can also embed plots, for example:
+How has the prevalence of children under 18 living with single, never-married parents in the United States evolved over the last five decades? How do these trends differ across racial and educational lines, and what might these patterns suggest about structural inequality, social norms, and changing family configurations in the U.S.?
 
-```{r pressure, echo=FALSE}
-plot(pressure)
+
+## 2. Data Description
+
+The analysis draws on harmonized microdata from the IPUMS CPS March Annual Social and Economic Supplement (ASEC) spanning 1976 to 2024. The sample includes children under age 18 (`AGE < 18`) living in households where the household head is identified (`PERNUM == 1`). Variables used include:
+
+- `MARST` (marital status of household head)
+- `HISPAN` and `RACE` (to create racial/ethnic categories)
+- `EDUC` (for educational attainment of the household head)
+- `RELATE` (to identify children)
+- `ASECWT` (sampling weights for national representativeness)
+
+Never-married parents were defined as household heads where `MARST == 6`. Race/ethnicity was grouped into three categories: White (non-Hispanic), Black (non-Hispanic), and Hispanic. Education was collapsed into three levels based on the general education code derived from `EDUC`: Dropouts (<HS), High School Graduates, and College Degree or More.
+
+
+## 3. Descriptive Statistics
+
+### Table 1. Proportion of Children Living with Never-Married Parents (1976 vs 2024)
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(dplyr)
+library(knitr)
+library(tidyr)
+
+summary_1976_2024 <- children %>%
+  filter(YEAR %in% c(1976, 2024)) %>%
+  group_by(YEAR, race_eth) %>%
+  summarise(
+    single = sum(ASECWT[MARST_head == 6], na.rm = TRUE),
+    total  = sum(ASECWT, na.rm = TRUE),
+    proportion = single / total,
+    .groups = "drop"
+  )
+
+kable(summary_1976_2024, digits = 3,
+      caption = "Table 1: Proportion of Children Living with Never-Married Parents by Race (1976 vs 2024)")
 ```
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+We observe a significant increase in the proportion of children living with never-married parents across all racial groups. For instance, among Black (non-Hispanic) children, the share rose from approximately 17% in 1976 to nearly 50% in 2024.
+
+### Table 2. Education Composition of Never-Married Parents by Race (2024)
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+edu_dist_2024 <- children %>%
+  filter(YEAR == 2024, MARST_head == 6) %>%
+  group_by(race_eth, edu_cat) %>%
+  summarise(weight = sum(ASECWT, na.rm = TRUE), .groups = "drop") %>%
+  group_by(race_eth) %>%
+  mutate(share = round(weight / sum(weight), 3)) %>%
+  select(race_eth, edu_cat, share) %>%
+  pivot_wider(names_from = edu_cat, values_from = share)
+
+kable(edu_dist_2024, digits = 3,
+      caption = "Table 2: Education Composition of Never-Married Parents by Race (2024)")
+```
+
+While dropouts still constitute the majority among never-married parents, college-educated parents now make up a growing share—particularly among Hispanic households.
+
+
+## 4. Visual Trends and Bivariate Relationships
+
+### Figure 1. Trend by Race (1976–2024)
+
+```{r fig1, echo=FALSE, fig.width=8, fig.height=5}
+race_summary <- children %>%
+  group_by(YEAR, race_eth) %>%
+  summarise(
+    numer = sum(ASECWT[MARST_head == 6], na.rm = TRUE),
+    denom = sum(ASECWT, na.rm = TRUE),
+    prop  = numer / denom,
+    .groups = "drop"
+  )
+
+ggplot(race_summary, aes(x = YEAR, y = prop, group = race_eth)) +
+  geom_line(aes(linetype = race_eth), color = "black") +
+  geom_point(aes(shape = race_eth), color = "black", size = 2) +
+  labs(
+    title = "Figure 1: Children Living with Never-Married Parents by Race",
+    y = "Proportion", x = "Year", linetype = NULL, shape = NULL
+  ) +
+  theme_minimal()
+```
+
+This figure reveals steep upward trends in all groups, but particularly among Black and Hispanic children. White (non-Hispanic) children still have the lowest proportion, but the trend has nearly tripled since the 1980s.
+
+### Figure 2. Race x Education Breakdown (2024)
+
+```{r fig2, echo=FALSE, fig.width=8, fig.height=5}
+edu_summary <- children %>%
+  filter(YEAR == 2024, MARST_head == 6) %>%
+  group_by(race_eth, edu_cat) %>%
+  summarise(prop = sum(ASECWT, na.rm = TRUE), .groups = "drop") %>%
+  group_by(race_eth) %>%
+  mutate(prop = prop / sum(prop))
+
+ggplot(edu_summary, aes(x = race_eth, y = prop, fill = edu_cat)) +
+  geom_col(position = "stack") +
+  labs(
+    title = "Figure 2: Education Composition of Never-Married Parents by Race (2024)",
+    x = "Race/Ethnicity", y = "Proportion", fill = "Education Level"
+  ) +
+  theme_minimal()
+```
+
+The figure shows that among never-married parents, White parents are most likely to have a college degree, while Black and Hispanic parents are more concentrated in the dropout and high school graduate categories.
+
+### Figure 3. Share of Never-Married Parents by Education (All Races, 1976–2024)
+
+```{r fig3, echo=FALSE, fig.width=8, fig.height=5}
+trend_edu <- children %>%
+  group_by(YEAR, edu_cat) %>%
+  summarise(
+    numer = sum(ASECWT[MARST_head == 6], na.rm = TRUE),
+    denom = sum(ASECWT, na.rm = TRUE),
+    prop = numer / denom,
+    .groups = "drop"
+  )
+
+ggplot(trend_edu, aes(x = YEAR, y = prop, color = edu_cat)) +
+  geom_line() +
+  labs(
+    title = "Figure 3: Share of Children Living with Never-Married Parents by Education (1976–2024)",
+    y = "Proportion", x = "Year", color = "Education Level"
+  ) +
+  theme_minimal()
+```
+
+This figure shows that while children of parents without high school degrees remain the most likely to live with never-married parents, the increase among high school graduates and even college-educated parents is substantial.
+
+### Figure 4. Average Age of Children in Never-Married Households (By Race, 2024)
+
+```{r fig4, echo=FALSE, fig.width=8, fig.height=5}
+avg_age <- children %>%
+  filter(YEAR == 2024, MARST_head == 6) %>%
+  group_by(race_eth) %>%
+  summarise(avg_age = weighted.mean(AGE, ASECWT, na.rm = TRUE))
+
+library(ggplot2)
+ggplot(avg_age, aes(x = race_eth, y = avg_age, fill = race_eth)) +
+  geom_col() +
+  labs(
+    title = "Figure 4: Average Age of Children in Never-Married Households (2024)",
+    x = "Race/Ethnicity", y = "Average Age"
+  ) +
+  theme_minimal()
+```
+
+## 5. Summary and Conjectures
+
+The trends in single parenthood over the last five decades reveal important insights about inequality, social change, and cultural shifts in family structures. Black and Hispanic children remain significantly more likely to live with never-married parents. While some of this disparity can be attributed to socioeconomic disadvantages—like lower access to education and economic opportunity—it is also shaped by broader societal changes including the deinstitutionalization of marriage, shifting gender norms, and policy decisions affecting family formation.
+
+The rise in college-educated single parents in all groups—though still a minority—suggests that economic hardship alone is not the only driver. Further research could examine income levels, regional variation, and access to childcare or employment. Additionally, some differences may be spurious or driven by unobserved variables, including incarceration rates and migration patterns. These findings underline the need for nuanced, longitudinal perspectives in both policy and academic discourse on family formation and child well-being in the U.S.
