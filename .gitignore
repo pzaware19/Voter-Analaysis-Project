@@ -1,9 +1,13 @@
 # macOS
 .DS_Store
+**/.DS_Store
 
 # R / RStudio
 .Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+
+# Large data files
+cps_00010.dat
 
