@@ -2,15 +2,18 @@
 title: 'Maharashtra 2024 Elections: Female Turnout Analysis'
 author: "Piyush Zaware"
 output:
-  html_document:
+  github_document:
     toc: true
-    toc_depth: 3
-    theme: readable
-    number_sections: true
-    fig_caption: true
-  pdf_document:
-    toc: true
-    toc_depth: '3'
+    df_print: default
+    html_preview: false
+  md_document: default
+  knitr:
+  opts_chunk:
+    fig.path: "/Users/piyushzaware/Documents/MACSS/MACSS/final_project_piyush/final-pzaware19/README_files/figure-latex/"
+    dev: png
+    echo: true
+    fig.width: 7
+    fig.height: 4
 ---
 ## Project Description 
 
