@@ -347,7 +347,7 @@ knitr::kable(
 
 Top and Bottom 5 Constituencies: Female vs. Male Turnout Gap
 
-An examination of constituency-level voter turnout reveals that while
+An examination of constituency level voter turnout reveals that while
 female participation has increased across Maharashtra, male turnout
 still exceeds female turnout in a majority of constituencies. Of the 288
 constituencies analyzed, only a small fraction (approximately 50)
@@ -413,12 +413,12 @@ In the 50 constituencies where female voter turnout exceeded male
 turnout, the Bharatiya Janata Party (BJP) emerged as the dominant
 political force, securing 23 seats, or half of the total. This suggests
 that higher female participation did not necessarily translate into
-gains for traditionally women-focused parties or alliances. Instead,
+gains for traditionally women focused parties or alliances. Instead,
 BJP’s organizational strength, welfare outreach (such as Ujjwala and
 housing schemes), and strong local cadres may have resonated with women
-voters. The Shiv Sena factions both the Eknath Shinde-led and Uddhav
-Thackeray-led groups combined for 17 seats, indicating continued support
-for the Sena brand across women-leaning constituencies. Interestingly,
+voters. The Shiv Sena factions both the Eknath Shinde led and Uddhav
+Thackeray led groups combined for 17 seats, indicating continued support
+for the Sena brand across women leaning constituencies. Interestingly,
 the Congress (2) and NCP (combined 4) parties that often campaign on
 social welfare platforms performed modestly. The presence of smaller
 parties like the Samajwadi Party, CPI(M), and Independents also shows
@@ -492,8 +492,8 @@ clean raw percentage strings like “65%” and convert them into usable
 numeric formats. Without that, accurate turnout computations would have
 been impossible. Lastly, I applied factor-based classification
 techniques to categorize female turnout rates into quantiles (Low,
-Medium, High, Very High) using the cut() function. This skill—covered in
-the final transformation module—allowed me to structure the turnout
+Medium, High, Very High) using the cut() function. This skill covered in
+the final transformation module allowed me to structure the turnout
 distribution into digestible segments for analysis and visualization.
 
 ## Refernces
