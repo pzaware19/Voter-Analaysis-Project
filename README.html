@@ -19,24 +19,44 @@ Piyush Zaware
   turnout](#party-wise-wins-in-constituencies-where-female-turnout-was-more-than-male-turnout)
 - [Conclusion](#conclusion)
 - [Reflection](#reflection)
-- [Refernces](#refernces)
+- [References](#references)
 
 ## Project Description
 
-Maharashtra is a state in India which happens to be the highest
-GSDP(Gross State Development Product) state amongst all the Indian
-states. India has a state legislature and a central or national
-legislature. The elections to Maharashtra State Legislative Assembly
-were held in November 2024. Now an alliance named ‘Mahayuti’ comprising
-of Bharatiya Janata Party, Nationalist Congress Party, Shiv Sena and
-other minor parties were the incumbents prior to election, while another
-alliance named ‘MVA’ comprising of Indian National Congress, Nationalist
-Congress Party- Sharadchandra Pawar, Shiv Sena (Uddhav Balasaheb
-Thackeray) and few other minor parties were in opposition. In the build
-up to 2024 Assembly elections the ruling alliance announced a Direct
-bank transfer women empowerment scheme named ‘Laadki Bahin Yojana’. In
-the build up to elections I had written an opinion in one of India’s
-premier newspaper [the link is attached
+This project investigates female voter turnout in the 2024 Maharashtra
+State Legislative Assembly elections in India. Maharashtra is India’s
+second-most populous state and its top contributor to national economic
+output (GSDP). Like the United States, India has both federal (national)
+and state legislatures, and this election pertains to the state’s
+law-making body.
+
+Historically, India has experienced significant gender gaps in voter
+participation. While legal suffrage has existed for all adults since
+independence in 1947, sociocultural barriers, lack of access, mobility
+constraints, and lower political engagement among women have contributed
+to lower turnout rates compared to men. Although the gender gap has
+narrowed in recent years, especially due to targeted mobilization
+campaigns and female-centric welfare schemes, disparities remain in many
+regions.
+
+I focus on female voter participation in this study because it offers
+critical insights into the effectiveness of such mobilization efforts,
+and because women now represent a growing share of India’s electorate
+whose preferences can shape electoral outcomes. Understanding which
+parties or alliances benefit from high female turnout can inform both
+policy design and campaign strategy, especially as gender-sensitive
+welfare programs become more prominent in Indian politics.
+
+Now an alliance named ‘Mahayuti’ comprising of Bharatiya Janata Party,
+Nationalist Congress Party, Shiv Sena and other minor parties were the
+incumbents prior to election, while another alliance named ‘MVA’
+comprising of Indian National Congress, Nationalist Congress Party-
+Sharadchandra Pawar, Shiv Sena (Uddhav Balasaheb Thackeray) and few
+other minor parties were in opposition. In the build up to 2024 Assembly
+elections the ruling alliance announced a Direct bank transfer women
+empowerment scheme named ‘Laadki Bahin Yojana’. In the build up to
+elections I had written an opinion in one of India’s premier newspaper
+[the link is attached
 here](https://www.thehindu.com/opinion/op-ed/maharashtras-populist-gamble-with-the-ladki-bahin-scheme/article68724617.ece).
 Now, political pundits argue that this scheme proved to be a gamechanger
 as female voters voted in the favor of Mahayuti. Hence my hypothesis
@@ -99,15 +119,14 @@ female_turnout_table <- gender_voter %>%
 select(`AC No`, `AC Name`, Female_Turnout_Rate) %>% 
   arrange(desc(Female_Turnout_Rate)) %>% as_tibble() 
                                                      # keeping only select columns and then arranging by descending order of female turnout rate
-                                          
-                                      # I had asked open AI about help to cleanly document my tables for this project report purpose, it suggested kable function
-knitr::kable(
+
+knitr::kable(                                            
   dplyr::bind_rows(
-    dplyr::slice_head(female_turnout_table, n = 5),            # the entire table was a lot bigger so I choose to only have top 5 and bottom 5
+    dplyr::slice_head(female_turnout_table, n = 5),            # the entire table was a lot bigger so I choose to only have top 5 and bottom 5                                           #https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable
     dplyr::slice_tail(female_turnout_table, n = 5)             # https://haozhu233.github.io/kableExtra/awesome_table_in_html.html
   ),
   digits = 3,
-  caption = "op and Bottom 5 Constituencies by Female Turnout Rate"
+  caption = "Top and Bottom 5 Constituencies by Female Turnout Rate"
 )
 ```
 
@@ -124,14 +143,37 @@ knitr::kable(
 |   186 | MUMBADEVI    |               0.484 |
 |   187 | COLABA       |               0.474 |
 
-op and Bottom 5 Constituencies by Female Turnout Rate
+Top and Bottom 5 Constituencies by Female Turnout Rate
 
-In the table genearted above we can clearly see the female turnout rate
-in descending order of its value against the assembly constituencies.
-One noteworthy thing is Karvir and Kagal happen to be in same locality
-and they show higher female turnout another noteworthy thing that I
-noticed was that urban constituencies majorly in Mumbai, Pune and the
-cities show lower female voter turnout rates.
+This table lists the top and bottom five constituencies in Maharashtra
+by female voter turnout rate during the 2024 state elections. 1. At the
+top, we see constituencies like *Karvir (83.7%)*, *Kagal (81.5%)*, and
+*Chimur (80.9%)*, all of which are predominantly rural or semi-rural
+regions. <br> 2. At the bottom, we observe major urban constituencies
+such as *Colaba (47.4%)*, *Mumbadevi*, and *Hadapsar* all located in
+cities like Mumbai and Pune—showing significantly lower turnout among
+women. <br>
+
+In India, much like in many developing democracies, urban women often
+face lower voter turnout rates than rural women, a reversal of what one
+might expect in the U.S., where urban areas tend to have higher
+political engagement overall. This counterintuitive pattern reflects
+several factors: 1. Urban apathy or alienation from local politics,
+especially among working women. <br> 2. Migration patterns, where many
+urban residents, particularly women, are not registered in the city
+where they live. <br> 3. Stronger mobilization efforts in rural areas,
+where political parties often target women through welfare schemes and
+community-based campaigns. <br>
+
+This contrast between *Karvir/Kagal* and *Colaba/Mumbadevi* suggests
+that the ruling coalition’s “Laadki Bahin Yojana” (a direct cash
+transfer scheme for women) may have had greater resonance in rural
+communities where households are more dependent on state support, and
+voting is more tightly linked to direct benefits. This has policy
+implications: rural women may be more responsive to welfare-linked
+incentives, while urban women may need different forms of
+engagement—such as workplace or transit-based outreach, or digital
+platforms for civic participation.
 
 ## Visualizing Female Turnout
 
@@ -219,6 +261,13 @@ was the party which focused the most on women voters and was the pioneer
 behind the women empowerment scheme and that explains them leading in
 this metric.
 
+In India, primarly in state assembly elections, a mix of parties
+compete, some naitonal parties like Bhatartiya Janata Party and the
+Indian National Congress while many local and hyperlocal parties with
+deeper community roots. The fact that smaller parties won in high female
+turnout constituencies suggests these parties were better in mobilizing
+women voters, mainly due to its direct access, grassroot presence.
+
 ## Average Female Voter Turnout vs Party
 
 ``` r
@@ -294,7 +343,18 @@ the data appears to support the hypothesis that the ruling alliance
 benefited disproportionately from female voter mobilization. The
 consistently higher female turnout in Mahayuti-held constituencies hints
 at the scheme’s possible resonance with women voters and its role in
-shaping electoral outcomes.
+shaping electoral outcomes. Not only did Mahayuti win a much larger
+share of the assembly, but their victories came in districts with
+stronger female electoral engagement.
+
+In the American context, we mention suburban women being critical swing
+voters. Similarly, in Indian state elections, women voters have become a
+crucial part especially in rural and semi urban areas where government
+welfare schemes directly affect household budgets. In this case,
+Mahayuti had introduced a direct cash transfer scheme for women before
+election. The data suggests that the scheme may have helped the alliance
+secure support from women voters as is shown by their success in areas
+with higher female turnout.
 
 ## Average Female Turnout Rate by Alliance
 
@@ -304,7 +364,7 @@ ggplot(alliance_female_turnout, aes(x = Alliance, y = Avg_Female_Turnout, fill =
     x = "Alliance",
     y = "Avg. Female Turnout"
   ) + scale_fill_manual(values = c("Mahayuti" = "orange", "MVA" = "skyblue")) +
-  theme_minimal()
+  theme_grey()
 ```
 
 ![](README_files/figure-gfm/alliance_plot-1.png)<!-- -->
@@ -366,19 +426,11 @@ barriers to female political participation and raises questions about
 the equitable reach and impact of mobilization schemes like Laadki Bahin
 Yojana.
 
-The largest turnout gaps favoring women were recorded in Colaba (+5.2%),
-Bhiwandi East (+5.0%), and Airoli (+3.9%), suggesting that women’s
-mobilization efforts especially in urban, semi-urban, and tribal regions
-like Dahanu have seen localized success. Several of these constituencies
-lie in Mumbai Metropolitan Region (e.g., Worli, Dharavi, Mankhurd
-Shivaji Nagar, Andheri, Versova) and Pune district (Kothrud, Bhosari,
-Khadakwasala), indicating stronger institutional presence,
-accessibility, and perhaps targeted engagement programs. Even rural or
-tribal belts like Chalisgaon, Amgaon, and Boisar report marginally
-higher female turnout, highlighting pockets of gender empowerment.
-However, while the gap is positive, it is modest most margins are within
-1–2 percentage points, suggesting that while progress is evident, the
-transformation is still in its early stages and not yet widespread.
+The table shows that in only a small minority of Maharashtra’s 288
+constituencies did women outvote men and even then there is just a small
+margin of 5%. This clearly shows that in India this is still a
+developing trend. While the overall gender gap has narrowed on a country
+level, it persists in few regions.
 
 ## Party wise wins in constituencies where Female turnout was more than male turnout
 
@@ -398,31 +450,24 @@ party_wins_positive_gap <- positive_gap_with_party %>% group_by(Party) %>% summa
 ggplot(party_wins_positive_gap, aes(x = reorder(Party, Seats_Won), y = Seats_Won, fill = Party)) +
   geom_col(show.legend = FALSE) +
   coord_flip() +
-  scale_fill_grey(start = 0.3, end = 0.8) +  # Greyscale fill
+  scale_fill_grey(start = 0.3, end = 0.3) +  # Greyscale fill, I had initially set end to be 0.8 but after comments from instructor I got it changed
   labs(
     title = "Party-wise Wins with positive Female turnout",
     x = "Party",
     y = "Number of Seats Won"
   ) +
-  theme_minimal()
+  theme_grey()
 ```
 
 ![](README_files/figure-gfm/party%20wins%20in%20more%20female%20turnout-1.png)<!-- -->
 
-In the 50 constituencies where female voter turnout exceeded male
-turnout, the Bharatiya Janata Party (BJP) emerged as the dominant
-political force, securing 23 seats, or half of the total. This suggests
-that higher female participation did not necessarily translate into
-gains for traditionally women focused parties or alliances. Instead,
-BJP’s organizational strength, welfare outreach (such as Ujjwala and
-housing schemes), and strong local cadres may have resonated with women
-voters. The Shiv Sena factions both the Eknath Shinde led and Uddhav
-Thackeray led groups combined for 17 seats, indicating continued support
-for the Sena brand across women leaning constituencies. Interestingly,
-the Congress (2) and NCP (combined 4) parties that often campaign on
-social welfare platforms performed modestly. The presence of smaller
-parties like the Samajwadi Party, CPI(M), and Independents also shows
-that localized factors played a role.
+In the 50 constituencies where female voting turnout exceeded men, the
+ruling party’s alliance seems to have an upper hand in winning the seat.
+The BJP which won 132 seats won 23 out of the 50 seats in such
+constituencies. It is then followed by the Shiv Sena faction with around
+8-9 seats and then followed by INC, NCP and NCP(SP). This could be
+explained by the “Laadki Bahin Yojana” a direct cash transfer scheme for
+women launched right at the onset of elections by the ruling coliation.
 
 ## Conclusion
 
@@ -460,65 +505,67 @@ to recover my repository.
 (<https://chatgpt.com/share/6878956d-c9f4-8009-8bca-55df23b32b8a>) AI
 Log for the same.
 
-This final project closely alligned with the topics and skills taught
-throughtout the class. In week 1, the intdouction to R Markdown and Git
-workflow helped me set up a clean and reproducile project. I used
-clearly labelled coding chunks, YAML and version controlled commites to
-ensure my work was transferred my locally saved folder to GitHub. In the
-same week we covered data visualisaiton using ggplot2, this was the
-backbone of my project’s data visualisation. I created several plots
-using this skills learn in the class. I have applied axis formatting,
-legend placement and using grescale palettes after the instructors
-feedback on my project. I have also shown data transofrmation by using
-functions like mutate(), filter(), select() and the %\>% pipeline. There
-tidyverse functions were crucial to my entire data pipeline methodoloy.
-The skills learn in week 2 about data tidying and import were very
-crucial, I used read_csv() to load all three CSV files and relied on
-structured naming for more clarity. My ability to merge these datasets
-using left_join() as covered in the Joins and scripts session allowed me
-to match constituency wise female voter turnout with winning party
-results which were crucial for my analysis. he Week 2 emphasis on
-communication through visuals pushed me to make intentional stylistic
-choices—like using a greyscale gradient to reflect turnout levels,
-assigning party-specific colors to mimic real-world affiliations, and
-cleaning axis labels for readability. These choices directly translated
-into more interpretable and compelling plots. In Week 3, the idea of
-modularizing code with functions was a game-changer. I created reusable
-custom functions such as compute_female_turnout() and extract_winners()
-to make the workflow cleaner and more extensible. This not only made my
-code DRY (Don’t Repeat Yourself) but also enhanced readability and
-debugging. The string manipulation module (regex and gsub()) helped me
-clean raw percentage strings like “65%” and convert them into usable
-numeric formats. Without that, accurate turnout computations would have
-been impossible. Lastly, I applied factor-based classification
-techniques to categorize female turnout rates into quantiles (Low,
-Medium, High, Very High) using the cut() function. This skill covered in
-the final transformation module allowed me to structure the turnout
-distribution into digestible segments for analysis and visualization.
+The subjects and abilities covered in class were closely related to this
+final project. I was able to create a clean and repeatable project in
+week one thanks to the introduction to R Markdown and the Git workflow.
+I made sure my work was moved from my locally saved folder to GitHub by
+using version-controlled commits, YAML, and clearly labeled coding
+chunks. The foundation of my project’s data visualisation was ggplot2,
+which we covered in the same week. I used the skills I learned in class
+to create multiple plots. Following the instructors’ comments on my
+project, I used grescale palettes, axis formatting, and legend
+placement. Using functions like mutate(), filter(), select(), and the
+%\>% pipeline, I have also demonstrated data transformation. The
+tidyverse functions that were essential to my whole data pipeline
+methodology. The data tidying and import techniques I learned in week
+two were extremely important. I loaded all three CSV files using
+read_csv() and relied on structured naming for greater clarity. In order
+to match constituency-wise female voter turnout with winning party
+results—a critical component of my analysis—I was able to combine these
+datasets using left_join(), as discussed in the Joins and scripts
+session. He The focus on visual communication in week two encouraged me
+to make deliberate stylistic decisions, such as cleaning axis labels for
+readability, assigning party-specific colors to resemble real-world
+affiliations, and using a greyscale gradient to reflect turnout levels.
+These decisions directly resulted in plots that were easier to
+understand and more engaging. Week 3: The concept of essential to my
+whole data pipeline methodology. Modulearizing code with functions was a
+game-changer, as were the data tidying and import skills learned in week
+two. To make the workflow more streamlined and expandable, I developed
+reusable custom functions like extract_winners() and
+compute_female_turnout(). This improved readability and debugging in
+addition to making my code DRY (Don’t Repeat Yourself). I was able to
+clean up raw percentage strings like “65%” and transform them into
+useful numeric formats with the aid of the string manipulation module
+(regex and gsub()). It would have been impossible to calculate turnout
+accurately without that. Finally, I used the cut() function to classify
+female turnout rates into quantiles (Low, Medium, High, and Very High)
+based on factor-based classification techniques. Using the ability I
+learned in the last transformation module, I was able to structure the
+turnout distribution into digestible segments for analysis and
+visualization.
 
-## Refernces
+## References
 
 1.  <https://www.kaggle.com/datasets/vishwajeetmjadhav/maharashtra-assembly-election-2024-result-dataset?select=male_female_voter_election_result.csv>
     <br>
-2.  <https://chatgpt.com/share/6878857c-e7d4-8009-8cf0-51eac3fd85d9>
+2.  <https://www.nceas.ucsb.edu/sites/default/files/2020-04/colorPaletteCheatsheet.pdf>
     <br>
-3.  <https://www.nceas.ucsb.edu/sites/default/files/2020-04/colorPaletteCheatsheet.pdf>
+3.  <https://stackoverflow.com/questions/10664662/how-to-test-when-condition-returns-numeric0-in-r/10665418>
     <br>
-4.  <https://stackoverflow.com/questions/10664662/how-to-test-when-condition-returns-numeric0-in-r/10665418>
+4.  <https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable>
     <br>
-5.  <https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable>
+5.  <https://www.thehindu.com/opinion/op-ed/maharashtras-populist-gamble-with-the-ladki-bahin-scheme/article68724617.ece>
     <br>
-6.  <https://www.thehindu.com/opinion/op-ed/maharashtras-populist-gamble-with-the-ladki-bahin-scheme/article68724617.ece>
+6.  <https://timesofindia.indiatimes.com/city/nagpur/ladki-bahin-yojana-key-to-mahayutis-electoral-victory-in-maharashtra/articleshow/115501083.cms>
     <br>
-7.  <https://timesofindia.indiatimes.com/city/nagpur/ladki-bahin-yojana-key-to-mahayutis-electoral-victory-in-maharashtra/articleshow/115501083.cms>
+7.  <https://www.thehindu.com/opinion/op-ed/do-new-schemes-ahead-of-elections-amount-to-voter-bribes/article68923674.ece>
     <br>
-8.  <https://www.thehindu.com/opinion/op-ed/do-new-schemes-ahead-of-elections-amount-to-voter-bribes/article68923674.ece>
+8.  <https://www.hindustantimes.com/india-news/welfare-plan-led-by-ladki-bahin-affected-poll-results-101732388299673.html>
     <br>
-9.  <https://www.hindustantimes.com/india-news/welfare-plan-led-by-ladki-bahin-affected-poll-results-101732388299673.html>
+9.  <https://ggplot2.tidyverse.org/reference/ggtheme.html> <br>
+10. <https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html>
     <br>
-10. <https://ggplot2.tidyverse.org/reference/ggtheme.html> <br>
-11. <https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html>
+11. <https://chatgpt.com/share/6878956d-c9f4-8009-8bca-55df23b32b8a>
     <br>
-12. <https://chatgpt.com/share/6878956d-c9f4-8009-8bca-55df23b32b8a>
-    <br>
-13. <https://stackoverflow.com/questions/2100907/how-can-i-remove-delete-a-large-file-from-the-commit-history-in-the-git-reposito>
+12. <https://stackoverflow.com/questions/2100907/how-can-i-remove-delete-a-large-file-from-the-commit-history-in-the-git-reposito>
