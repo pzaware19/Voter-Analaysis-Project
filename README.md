@@ -1016,7 +1016,7 @@ gains for traditionally women-focused parties or alliances. Instead,
 BJP’s organizational strength, welfare outreach (such as Ujjwala and
 housing schemes), and strong local cadres may have resonated with women
 voters. The Shiv Sena factions both the Eknath Shinde-led and Uddhav
-Thackeray-led groups—combined for 17 seats, indicating continued support
+Thackeray-led groups combined for 17 seats, indicating continued support
 for the Sena brand across women-leaning constituencies. Interestingly,
 the Congress (2) and NCP (combined 4) parties that often campaign on
 social welfare platforms performed modestly. The presence of smaller
@@ -1042,14 +1042,14 @@ positively influenced women voters in favor of the ruling coalition.
 
 ## Refernces
 
-<https://www.kaggle.com/datasets/vishwajeetmjadhav/maharashtra-assembly-election-2024-result-dataset?select=male_female_voter_election_result.csv>
-<https://chatgpt.com/share/6878857c-e7d4-8009-8cf0-51eac3fd85d9>
-<https://www.nceas.ucsb.edu/sites/default/files/2020-04/colorPaletteCheatsheet.pdf>
-<https://stackoverflow.com/questions/10664662/how-to-test-when-condition-returns-numeric0-in-r/10665418>
-<https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable>
-<https://www.thehindu.com/opinion/op-ed/maharashtras-populist-gamble-with-the-ladki-bahin-scheme/article68724617.ece>
-<https://timesofindia.indiatimes.com/city/nagpur/ladki-bahin-yojana-key-to-mahayutis-electoral-victory-in-maharashtra/articleshow/115501083.cms>
-<https://www.thehindu.com/opinion/op-ed/do-new-schemes-ahead-of-elections-amount-to-voter-bribes/article68923674.ece>
-<https://www.hindustantimes.com/india-news/welfare-plan-led-by-ladki-bahin-affected-poll-results-101732388299673.html>
-<https://ggplot2.tidyverse.org/reference/ggtheme.html>
-<https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html>
+<https://www.kaggle.com/datasets/vishwajeetmjadhav/maharashtra-assembly-election-2024-result-dataset?select=male_female_voter_election_result.csv>.
+<https://chatgpt.com/share/6878857c-e7d4-8009-8cf0-51eac3fd85d9>.
+<https://www.nceas.ucsb.edu/sites/default/files/2020-04/colorPaletteCheatsheet.pdf>.
+<https://stackoverflow.com/questions/10664662/how-to-test-when-condition-returns-numeric0-in-r/10665418>.
+<https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable>.
+<https://www.thehindu.com/opinion/op-ed/maharashtras-populist-gamble-with-the-ladki-bahin-scheme/article68724617.ece>.
+<https://timesofindia.indiatimes.com/city/nagpur/ladki-bahin-yojana-key-to-mahayutis-electoral-victory-in-maharashtra/articleshow/115501083.cms>.
+<https://www.thehindu.com/opinion/op-ed/do-new-schemes-ahead-of-elections-amount-to-voter-bribes/article68923674.ece>.
+<https://www.hindustantimes.com/india-news/welfare-plan-led-by-ladki-bahin-affected-poll-results-101732388299673.html>.
+<https://ggplot2.tidyverse.org/reference/ggtheme.html>.
+<https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html>.
