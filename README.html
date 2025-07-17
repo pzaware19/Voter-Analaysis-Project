@@ -20,6 +20,7 @@ Piyush Zaware
   male
   turnout](#party-wise-wins-in-constituencies-where-female-turnout-was-more-than-male-turnout)
 - [Conclusion](#conclusion)
+- [Reflection](#reflection)
 - [Refernces](#refernces)
 
 ## Project Description
@@ -1040,6 +1041,25 @@ parties; instead, they largely aligned with the ruling Mahayuti alliance
 such as financial transfers, gas cylinders, or welfare support may have
 positively influenced women voters in favor of the ruling coalition.
 
+## Reflection
+
+My major challenge was finding a suitable dataset intially, I had
+planned on doing a study on how family structure across races impact
+child’s IQ skills for which I was going to use CPS IPUMS dataset, I had
+almost cleaned and started working on it (shown it to Professor) but I
+faced a major roadblock with github not accepting files above 100mbs and
+my .dat file was 1.1 GB.  
+I tried switching to GITHUB large files but even that also had a limit
+of 1 GB free storage and hence I decided on giving up that exploit, I
+started exploring Kaggle and found interesting Indian Politics related
+datasets, one among which I finally selected for my final project. One
+of my most difficult task was getting rid of the .dat file that I had
+commited in my github reposritory it was a different task altogether
+which took a lot of my time to remove the large file and use force push
+to recover my repository.
+(<https://chatgpt.com/share/6878956d-c9f4-8009-8bca-55df23b32b8a>) AI
+Log for the same.
+
 ## Refernces
 
 <https://www.kaggle.com/datasets/vishwajeetmjadhav/maharashtra-assembly-election-2024-result-dataset?select=male_female_voter_election_result.csv>
@@ -1060,4 +1080,6 @@ positively influenced women voters in favor of the ruling coalition.
 <https://www.hindustantimes.com/india-news/welfare-plan-led-by-ladki-bahin-affected-poll-results-101732388299673.html>
 <br> <https://ggplot2.tidyverse.org/reference/ggtheme.html> <br>
 <https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html>
+<br> <https://chatgpt.com/share/6878956d-c9f4-8009-8bca-55df23b32b8a>
 <br>
+<https://stackoverflow.com/questions/2100907/how-can-i-remove-delete-a-large-file-from-the-commit-history-in-the-git-reposito>
