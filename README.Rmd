@@ -175,7 +175,7 @@ party_colors <- c(
             #tried to model colors as authentically as possible https://en.wikipedia.org/wiki/Maha_Yuti https://en.wikipedia.org/wiki/Maha_Vikas_Aghadi
 default_color <- "grey" #color for parties which are not mentioned above 
 
-party_female_turnout <- party_female_turnout %>% mutate( Fill_Color = ifelse(Party %in% names(party_colors),party_colors[Party],default_color)) #assinging color to parties
+party_female_turnout <- party_female_turnout %>% mutate( Fill_Color = ifelse(Party %in% names(party_colors),party_colors[Party],default_color)) #assigning color to parties
 
 ggplot(party_female_turnout, aes(x = reorder(Party, Avg_Female_Turnout), y = Avg_Female_Turnout, fill = Fill_Color)) +
   geom_col() +
@@ -262,8 +262,8 @@ party_wins_positive_gap <- positive_gap_with_party %>% group_by(Party) %>% summa
 #knitr::kable(
   #party_wins_positive_gap,
   #caption = "Party-wise Wins in Constituencies Where Female Turnout Exceeded Male Turnout"       
-#)        #intiailly had a table then thought plot would be best
-
+#)        #intiailly had a table then thought plot would be best on advice from Dr Jean
+    
 ggplot(party_wins_positive_gap, aes(x = reorder(Party, Seats_Won), y = Seats_Won, fill = Party)) +
   geom_col(show.legend = FALSE) +
   coord_flip() +
