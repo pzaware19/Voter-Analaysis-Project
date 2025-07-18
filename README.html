@@ -86,7 +86,7 @@ assign quantiles to generate a distribution
 ``` r
 compute_female_turnout <- function(df) 
 {df %>% mutate( Total_Percentage = as.numeric(gsub("%", "", `Total Percentage`)), #function to generate female voter turnout
-Female_Turnout_Rate = `Voters Female` / `Electors Female`)      #I am using `` because these column names have space in the dataframe
+Female_Turnout_Rate = `Voters Female` / `Electors Female`) #I am using `` because these column names have space in the dataframe
 }
 
 extract_winners <- function(results_df) {results_df %>% group_by(`AC No`) %>% 
@@ -103,7 +103,7 @@ assign_quantiles <- function(df, rate_col, label_col) {
         labels = c("Low", "Medium", "High", "Very High"),
         include.lowest = TRUE
       )
-    )                                      #function that assigns quantiles and creates a new factor column with the quantile categories 
+    )                     #function that assigns quantiles and creates a new factor column with the quantile categories 
   return(df)
 }
 ```
@@ -119,11 +119,11 @@ gender_voter <- compute_female_turnout(gender_voter) # giving input to our earli
 female_turnout_table <- gender_voter %>% 
 select(`AC No`, `AC Name`, Female_Turnout_Rate) %>% 
   arrange(desc(Female_Turnout_Rate)) %>% as_tibble() 
-                                                     # keeping only select columns and then arranging by descending order of female turnout rate
+                            # keeping only select columns and then arranging by descending order of female turnout rate
 
 knitr::kable(                                            
   dplyr::bind_rows(
-    dplyr::slice_head(female_turnout_table, n = 5),            # the entire table was a lot bigger so I choose to only have top 5 and bottom 5                                           #https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable
+    dplyr::slice_head(female_turnout_table, n = 5), # the entire table was a lot bigger so I choose to only have top 5 and bottom 5                                           #https://stackoverflow.com/questions/79630840/how-do-i-label-averages-row-without-wrecking-my-kable
     dplyr::slice_tail(female_turnout_table, n = 5)             # https://haozhu233.github.io/kableExtra/awesome_table_in_html.html
   ),
   digits = 3,
@@ -187,7 +187,7 @@ gender_voter <- assign_quantiles(gender_voter, "Female_Turnout_Rate", "Female_Tu
 ggplot(gender_voter, aes(x = Female_Turnout_Rate, fill = Female_Turnout_Category)) +
   geom_histogram(bins = 20, color = "white", alpha = 0.8) +
   scale_fill_manual(
-    values = c("Low" = "grey", "Medium" = "grey28", "High" = "grey62", "Very High" = "black"),     #used grey theme to depict it well 
+    values = c("Low" = "grey", "Medium" = "grey28", "High" = "grey62", "Very High" = "black"),#used grey theme to depict it well      
     name = "Female Turnout Level"
   ) + labs(
     title = "Female Voter Turnout Distribution by Quantile Category",
@@ -221,9 +221,9 @@ merged_data <- gender_voter %>% left_join(top_party, by = "AC No") #merging the 
 
 party_female_turnout <- merged_data %>% 
 group_by(Party) %>%summarise(Constituency_Wins = n(), 
-Avg_Female_Turnout = round(mean(Female_Turnout_Rate, na.rm = TRUE), 3),             #instead of using styler I manually indented this block
+Avg_Female_Turnout = round(mean(Female_Turnout_Rate, na.rm = TRUE), 3), #instead of using styler I manually indented this block
 Median_Female_Turnout = round(median(Female_Turnout_Rate, na.rm = TRUE), 3)) %>% arrange(desc(Avg_Female_Turnout))
-                                      #arranging in descending order of partywise female voter turnout rate percentages 
+                        #arranging in descending order of partywise female voter turnout rate percentages 
 knitr::kable(party_female_turnout, caption = "Female Turnout Summary by Winning Party")
 ```
 
@@ -290,7 +290,7 @@ party_female_turnout <- party_female_turnout %>% mutate( Fill_Color = ifelse(Par
 ggplot(party_female_turnout, aes(x = reorder(Party, Avg_Female_Turnout), y = Avg_Female_Turnout, fill = Fill_Color)) +
   geom_col() +
   coord_flip() +
-  scale_fill_identity() +      #helps in filling the colors provided by partylines
+  scale_fill_identity() +   #helps in filling the colors provided by partylines
   labs(
     title = "Avg. Female Turnout in Winning Constituencies by Party",
     x = "Party",
@@ -310,11 +310,11 @@ alliances
 ``` r
 merged_data_alliance <- merged_data %>% mutate(Alliance = case_when( Party %in% c("Bharatiya Janata Party", "Shiv Sena", "Nationalist Congress Party","Jan Surajya Shakti","Rashtriya Samaj Paksha","Rajarshi Shahu Vikas Aghadi","Rashtriya Yuva Swabhiman Party","Independent") ~ "Mahayuti",
 Party %in% c("Indian National Congress", "Shiv Sena (Uddhav Balasaheb Thackeray)", "Nationalist Congress Party- Sharadchandra Pawar","Peasants And Workers Party of India","Communist Party of India  (Marxist)","Samajwadi Party") ~ "MVA",
-TRUE ~ "Other"))
+TRUE ~ "Other"))                  #created a partwise alliance list of government and opposition
 
 alliance_female_turnout <- merged_data_alliance %>%
   filter(Alliance != "Other") %>%
-  group_by(Alliance) %>%
+  group_by(Alliance) %>%          #alliance wise female turnout rate for better insights on whether the incubments benefited
   summarise(
     Constituency_Wins = n(),
     Avg_Female_Turnout = mean(Female_Turnout_Rate, na.rm = TRUE),
@@ -379,14 +379,14 @@ between female turnout and male turnout.
 ``` r
 turnout_gender_comparison <- gender_voter %>%
   mutate(Female_Turnout = `Voters Female` / `Electors Female`,Male_Turnout = `Voters Male` / `Electors Male`,
-  Turnout_Gap = Female_Turnout - Male_Turnout) %>%    #again did the indentation manually instead of going through styler
+  Turnout_Gap = Female_Turnout - Male_Turnout) %>%  #again did the indentation manually instead of going through styler
   select(`AC No`, `AC Name`, Female_Turnout, Male_Turnout, Turnout_Gap) %>%
   arrange(desc(Turnout_Gap)) %>%        # this is to compare which constituencies have more female turnout than male turnout which I feel is a better measure to test my hypothesis
   as_tibble()
 knitr::kable(
   dplyr::bind_rows(
-    dplyr::slice_head(turnout_gender_comparison, n = 5),            # the entire table was a lot bigger so I choose to only have top 5 and bottom 5
-    dplyr::slice_tail(turnout_gender_comparison, n = 5)             # https://haozhu233.github.io/kableExtra/awesome_table_in_html.html
+    dplyr::slice_head(turnout_gender_comparison, n = 5), # the entire table was a lot bigger so I choose to only have top 5 and bottom 5
+    dplyr::slice_tail(turnout_gender_comparison, n = 5)                     #https://haozhu233.github.io/kableExtra/awesome_table_in_html.html
   ),
   digits = 3,
   caption = "Top and Bottom 5 Constituencies: Female vs. Male Turnout Gap"
@@ -442,11 +442,11 @@ positive_gap <- turnout_gender_comparison %>%
 positive_gap_with_party <- positive_gap %>%
   left_join(top_party, by = "AC No")
 party_wins_positive_gap <- positive_gap_with_party %>% group_by(Party) %>% summarise(Seats_Won = n()) %>%arrange(desc(Seats_Won))
-                                      #party wise wins in constituencies with more female voter turnout rate than males
+                          #party wise wins in constituencies with more female voter turnout rate than males
 #knitr::kable(
   #party_wins_positive_gap,
-  #caption = "Party-wise Wins in Constituencies Where Female Turnout Exceeded Male Turnout"       #intiailly had a table then thought plot would be best
-#)
+  #caption = "Party-wise Wins in Constituencies Where Female Turnout Exceeded Male Turnout"       
+#)        #intiailly had a table then thought plot would be best
 
 ggplot(party_wins_positive_gap, aes(x = reorder(Party, Seats_Won), y = Seats_Won, fill = Party)) +
   geom_col(show.legend = FALSE) +
