@@ -25,10 +25,10 @@ Piyush Zaware
 
 This project investigates female voter turnout in the 2024 Maharashtra
 State Legislative Assembly elections in India. Maharashtra is India’s
-second-most populous state and its top contributor to national economic
+second most populous state and its top contributor to national economic
 output (GSDP). Like the United States, India has both federal (national)
-and state legislatures, and this election pertains to the state’s
-law-making body.
+and state legislatures, and this election pertains to the state’s law
+making body.
 
 Historically, India has experienced significant gender gaps in voter
 participation. While legal suffrage has existed for all adults since
@@ -36,7 +36,7 @@ independence in 1947, sociocultural barriers, lack of access, mobility
 constraints, and lower political engagement among women have contributed
 to lower turnout rates compared to men. Although the gender gap has
 narrowed in recent years, especially due to targeted mobilization
-campaigns and female-centric welfare schemes, disparities remain in many
+campaigns and female centric welfare schemes, disparities remain in many
 regions.
 
 I focus on female voter participation in this study because it offers
@@ -44,7 +44,7 @@ critical insights into the effectiveness of such mobilization efforts,
 and because women now represent a growing share of India’s electorate
 whose preferences can shape electoral outcomes. Understanding which
 parties or alliances benefit from high female turnout can inform both
-policy design and campaign strategy, especially as gender-sensitive
+policy design and campaign strategy, especially as gender sensitive
 welfare programs become more prominent in Indian politics.
 
 Now an alliance named ‘Mahayuti’ comprising of Bharatiya Janata Party,
@@ -146,13 +146,13 @@ knitr::kable(
 Top and Bottom 5 Constituencies by Female Turnout Rate
 
 This table lists the top and bottom five constituencies in Maharashtra
-by female voter turnout rate during the 2024 state elections. 1. At the
-top, we see constituencies like *Karvir (83.7%)*, *Kagal (81.5%)*, and
-*Chimur (80.9%)*, all of which are predominantly rural or semi-rural
-regions. <br> 2. At the bottom, we observe major urban constituencies
-such as *Colaba (47.4%)*, *Mumbadevi*, and *Hadapsar* all located in
-cities like Mumbai and Pune—showing significantly lower turnout among
-women. <br>
+by female voter turnout rate during the 2024 state elections. <br> 1. At
+the top, we see constituencies like **Karvir (83.7%)**, **Kagal
+(81.5%)**, and **Chimur (80.9%)**, all of which are predominantly rural
+or semi-rural regions. <br> 2. At the bottom, we observe major urban
+constituencies such as **Colaba (47.4%)**, **Mumbadevi**, and
+**Hadapsar** all located in cities like Mumbai and Pune—showing
+significantly lower turnout among women. <br>
 
 In India, much like in many developing democracies, urban women often
 face lower voter turnout rates than rural women, a reversal of what one
@@ -163,16 +163,16 @@ especially among working women. <br> 2. Migration patterns, where many
 urban residents, particularly women, are not registered in the city
 where they live. <br> 3. Stronger mobilization efforts in rural areas,
 where political parties often target women through welfare schemes and
-community-based campaigns. <br>
+community based campaigns. <br>
 
-This contrast between *Karvir/Kagal* and *Colaba/Mumbadevi* suggests
+This contrast between **Karvir/Kagal** and **Colaba/Mumbadevi** suggests
 that the ruling coalition’s “Laadki Bahin Yojana” (a direct cash
 transfer scheme for women) may have had greater resonance in rural
 communities where households are more dependent on state support, and
 voting is more tightly linked to direct benefits. This has policy
-implications: rural women may be more responsive to welfare-linked
+implications: rural women may be more responsive to welfare linked
 incentives, while urban women may need different forms of
-engagement—such as workplace or transit-based outreach, or digital
+engagement—such as workplace or transit based outreach, or digital
 platforms for civic participation.
 
 ## Visualizing Female Turnout
@@ -202,7 +202,7 @@ ggplot(gender_voter, aes(x = Female_Turnout_Rate, fill = Female_Turnout_Category
 The histogram above shows the distribution of female voter turnout rates
 across Maharashtra’s assembly constituencies, categorized into quartiles
 labeled as “Low”, “Medium”, “High”, and “Very High”. The distribution is
-right-skewed, with a concentration of constituencies in the higher
+right skewed, with a concentration of constituencies in the higher
 turnout brackets. While a small number of constituencies had low female
 turnout rates (below 55%), the majority recorded rates above 65%, with a
 noticeable spike between 70% and 75%. This suggests that female
@@ -341,7 +341,7 @@ context of the 2024 Assembly elections especially following the rollout
 of the Laadki Bahin Yojana, a targeted cash transfer scheme for women
 the data appears to support the hypothesis that the ruling alliance
 benefited disproportionately from female voter mobilization. The
-consistently higher female turnout in Mahayuti-held constituencies hints
+consistently higher female turnout in Mahayuti held constituencies hints
 at the scheme’s possible resonance with women voters and its role in
 shaping electoral outcomes. Not only did Mahayuti win a much larger
 share of the assembly, but their victories came in districts with
@@ -509,7 +509,7 @@ The subjects and abilities covered in class were closely related to this
 final project. I was able to create a clean and repeatable project in
 week one thanks to the introduction to R Markdown and the Git workflow.
 I made sure my work was moved from my locally saved folder to GitHub by
-using version-controlled commits, YAML, and clearly labeled coding
+using version controlled commits, YAML, and clearly labeled coding
 chunks. The foundation of my project’s data visualisation was ggplot2,
 which we covered in the same week. I used the skills I learned in class
 to create multiple plots. Following the instructors’ comments on my
@@ -520,17 +520,17 @@ tidyverse functions that were essential to my whole data pipeline
 methodology. The data tidying and import techniques I learned in week
 two were extremely important. I loaded all three CSV files using
 read_csv() and relied on structured naming for greater clarity. In order
-to match constituency-wise female voter turnout with winning party
-results—a critical component of my analysis—I was able to combine these
+to match constituency wise female voter turnout with winning party
+results—a critical component of my analysis I was able to combine these
 datasets using left_join(), as discussed in the Joins and scripts
 session. He The focus on visual communication in week two encouraged me
 to make deliberate stylistic decisions, such as cleaning axis labels for
-readability, assigning party-specific colors to resemble real-world
+readability, assigning party specific colors to resemble real world
 affiliations, and using a greyscale gradient to reflect turnout levels.
 These decisions directly resulted in plots that were easier to
 understand and more engaging. Week 3: The concept of essential to my
 whole data pipeline methodology. Modulearizing code with functions was a
-game-changer, as were the data tidying and import skills learned in week
+game changer, as were the data tidying and import skills learned in week
 two. To make the workflow more streamlined and expandable, I developed
 reusable custom functions like extract_winners() and
 compute_female_turnout(). This improved readability and debugging in
@@ -540,7 +540,7 @@ useful numeric formats with the aid of the string manipulation module
 (regex and gsub()). It would have been impossible to calculate turnout
 accurately without that. Finally, I used the cut() function to classify
 female turnout rates into quantiles (Low, Medium, High, and Very High)
-based on factor-based classification techniques. Using the ability I
+based on factor based classification techniques. Using the ability I
 learned in the last transformation module, I was able to structure the
 turnout distribution into digestible segments for analysis and
 visualization.
