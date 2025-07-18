@@ -19,6 +19,7 @@ Piyush Zaware
   turnout](#party-wise-wins-in-constituencies-where-female-turnout-was-more-than-male-turnout)
 - [Conclusion](#conclusion)
 - [Reflection](#reflection)
+- [Scope for Future work](#scope-for-future-work)
 - [References](#references)
 
 ## Project Description
@@ -151,14 +152,14 @@ the top, we see constituencies like **Karvir (83.7%)**, **Kagal
 (81.5%)**, and **Chimur (80.9%)**, all of which are predominantly rural
 or semi-rural regions. <br> 2. At the bottom, we observe major urban
 constituencies such as **Colaba (47.4%)**, **Mumbadevi**, and
-**Hadapsar** all located in cities like Mumbai and Pune—showing
+**Hadapsar** all located in cities like Mumbai and Pune showing
 significantly lower turnout among women. <br>
 
 In India, much like in many developing democracies, urban women often
 face lower voter turnout rates than rural women, a reversal of what one
 might expect in the U.S., where urban areas tend to have higher
 political engagement overall. This counterintuitive pattern reflects
-several factors: 1. Urban apathy or alienation from local politics,
+several factors: <br> 1. Urban apathy or alienation from local politics,
 especially among working women. <br> 2. Migration patterns, where many
 urban residents, particularly women, are not registered in the city
 where they live. <br> 3. Stronger mobilization efforts in rural areas,
@@ -171,9 +172,9 @@ transfer scheme for women) may have had greater resonance in rural
 communities where households are more dependent on state support, and
 voting is more tightly linked to direct benefits. This has policy
 implications: rural women may be more responsive to welfare linked
-incentives, while urban women may need different forms of
-engagement—such as workplace or transit based outreach, or digital
-platforms for civic participation.
+incentives, while urban women may need different forms of engagement
+such as workplace or transit based outreach, or digital platforms for
+civic participation.
 
 ## Visualizing Female Turnout
 
@@ -544,6 +545,14 @@ based on factor based classification techniques. Using the ability I
 learned in the last transformation module, I was able to structure the
 turnout distribution into digestible segments for analysis and
 visualization.
+
+## Scope for Future work
+
+An interesting urban vs rural and urban vs semi-urban classification
+would be really insightful and can help gain more insights in this
+research problem. I was looking into something of this sorts but could
+not do it due to data limitations, there was no urban vs semi-urban vs
+rural classification assembly constituency wise.
 
 ## References
 
