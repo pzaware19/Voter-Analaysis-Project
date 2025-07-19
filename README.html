@@ -187,7 +187,7 @@ gender_voter <- assign_quantiles(gender_voter, "Female_Turnout_Rate", "Female_Tu
 ggplot(gender_voter, aes(x = Female_Turnout_Rate, fill = Female_Turnout_Category)) +
   geom_histogram(bins = 20, color = "white", alpha = 0.8) +
   scale_fill_manual(
-    values = c("Low" = "grey", "Medium" = "grey28", "High" = "grey62", "Very High" = "black"),#used grey theme to depict it well      
+    values = c("Low" = "grey", "Medium" = "grey28", "High" = "grey62", "Very High" = "black"),#used grey theme to depict it well https://www.nceas.ucsb.edu/sites/default/files/2020-04/colorPaletteCheatsheet.pdf     
     name = "Female Turnout Level"
   ) + labs(
     title = "Female Voter Turnout Distribution by Quantile Category",
@@ -381,7 +381,7 @@ turnout_gender_comparison <- gender_voter %>%
   mutate(Female_Turnout = `Voters Female` / `Electors Female`,Male_Turnout = `Voters Male` / `Electors Male`,
   Turnout_Gap = Female_Turnout - Male_Turnout) %>%  #again did the indentation manually instead of going through styler
   select(`AC No`, `AC Name`, Female_Turnout, Male_Turnout, Turnout_Gap) %>%
-  arrange(desc(Turnout_Gap)) %>%        # this is to compare which constituencies have more female turnout than male turnout which I feel is a better measure to test my hypothesis
+  arrange(desc(Turnout_Gap)) %>%    # this is to compare which constituencies have more female turnout than male turnout which I feel is a better measure to test my hypothesis
   as_tibble()
 knitr::kable(
   dplyr::bind_rows(
@@ -437,7 +437,7 @@ level, it persists in few regions.
 
 ``` r
 positive_gap <- turnout_gender_comparison %>%
-  filter(Female_Turnout > Male_Turnout)
+  filter(Female_Turnout > Male_Turnout) 
 
 positive_gap_with_party <- positive_gap %>%
   left_join(top_party, by = "AC No")
@@ -535,16 +535,15 @@ game changer, as were the data tidying and import skills learned in week
 two. To make the workflow more streamlined and expandable, I developed
 reusable custom functions like extract_winners() and
 compute_female_turnout(). This improved readability and debugging in
-addition to making my code DRY (Don’t Repeat Yourself). I was able to
-clean up raw percentage strings like “65%” and transform them into
-useful numeric formats with the aid of the string manipulation module
-(regex and gsub()). It would have been impossible to calculate turnout
-accurately without that. Finally, I used the cut() function to classify
-female turnout rates into quantiles (Low, Medium, High, and Very High)
-based on factor based classification techniques. Using the ability I
-learned in the last transformation module, I was able to structure the
-turnout distribution into digestible segments for analysis and
-visualization.
+addition to making my code unrepeatable. I was able to clean up raw
+percentage strings like “65%” and transform them into useful numeric
+formats with the aid of the string manipulation module (regex and
+gsub()). It would have been impossible to calculate turnout accurately
+without that. Finally, I used the cut() function to classify female
+turnout rates into quantiles (Low, Medium, High, and Very High) based on
+factor based classification techniques. Using the ability I learned in
+the last transformation module, I was able to structure the turnout
+distribution into digestible segments for analysis and visualization.
 
 ## Scope for Future work
 
@@ -578,3 +577,11 @@ rural classification assembly constituency wise.
 11. <https://chatgpt.com/share/6878956d-c9f4-8009-8bca-55df23b32b8a>
     <br>
 12. <https://stackoverflow.com/questions/2100907/how-can-i-remove-delete-a-large-file-from-the-commit-history-in-the-git-reposito>
+13. <https://stackoverflow.com/questions/60855101/calculate-tf-idf-for-a-data-frame-of-documents>
+    <br>
+14. <https://stackoverflow.com/questions/58216384/issue-with-filtering-within-a-function-in-r>
+    <br>
+15. <https://stackoverflow.com/questions/70642322/how-to-use-mutate-function-in-r>
+    <br>
+16. <https://www.nceas.ucsb.edu/sites/default/files/2020-04/colorPaletteCheatsheet.pdf>
+    <br>
