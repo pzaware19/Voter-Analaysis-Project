@@ -282,10 +282,10 @@ This could be explained by the "Laadki Bahin Yojana" a direct cash transfer sche
 ## Conclusion 
 
 Among the 50 constituencies where female turnout exceeded male turnout, the Bharatiya Janata Party (BJP) secured the highest number of wins (23 seats), followed by Shiv Sena (9) and Shiv Sena (UBT) (8).  
-➤ This indicates that the BJP and its alliance partners (including Eknath Shinde’s Shiv Sena faction and Nationalist Congress Party led by Ajit Pawar) benefited the most electorally in areas where women were more politically active than men.
+> This indicates that the BJP and its alliance partners (including Eknath Shinde’s Shiv Sena faction and Nationalist Congress Party led by Ajit Pawar) benefited the most electorally in areas where women were more politically active than men.
 Was the women empowerment scheme in favour of the ruling alliance?
 The data suggests yes constituencies with higher female turnout did not disproportionately favor opposition parties; instead, they largely aligned with the ruling Mahayuti alliance (BJP + Shinde Sena + NCP-Ajit Pawar).  
-➤ This supports the hypothesis that government schemes aimed at women such as financial transfers, gas cylinders, or welfare support may have positively influenced women voters in favor of the ruling coalition.
+> This supports the hypothesis that government schemes aimed at women such as financial transfers, gas cylinders, or welfare support may have positively influenced women voters in favor of the ruling coalition.
 
 ## Reflection
 
