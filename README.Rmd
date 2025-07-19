@@ -252,7 +252,7 @@ The table shows that in only a small minority of Maharashtra's 288 constituencie
 ## Party wise wins in constituencies where Female turnout was more than male turnout 
 
 ```{r party wins in more female turnout, include=TRUE}
-positive_gap <- turnout_gender_comparison %>%
+positive_gap <- turnout_gender_comparison %>%  #only those constituencies where female turnout was more than male
   filter(Female_Turnout > Male_Turnout) 
 
 positive_gap_with_party <- positive_gap %>%

@@ -436,7 +436,7 @@ level, it persists in few regions.
 ## Party wise wins in constituencies where Female turnout was more than male turnout
 
 ``` r
-positive_gap <- turnout_gender_comparison %>%
+positive_gap <- turnout_gender_comparison %>%  #only those constituencies where female turnout was more than male
   filter(Female_Turnout > Male_Turnout) 
 
 positive_gap_with_party <- positive_gap %>%
