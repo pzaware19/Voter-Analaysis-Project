@@ -26,10 +26,10 @@ Piyush Zaware
 
 This project investigates female voter turnout in the 2024 Maharashtra
 State Legislative Assembly elections in India. Maharashtra is India’s
-second most populous state and its top contributor to national economic
-output (GSDP). Like the United States, India has both federal (national)
-and state legislatures, and this election pertains to the state’s law
-making body.
+second most populous state and its top contributor to gross state
+domestic product (GSDP) which is a good metric of economic prosperity.
+Like the United States, India has both federal (national) and state
+legislatures, and this election pertains to the state’s law making body.
 
 Historically, India has experienced significant gender gaps in voter
 participation. While legal suffrage has existed for all adults since
@@ -46,7 +46,9 @@ and because women now represent a growing share of India’s electorate
 whose preferences can shape electoral outcomes. Understanding which
 parties or alliances benefit from high female turnout can inform both
 policy design and campaign strategy, especially as gender sensitive
-welfare programs become more prominent in Indian politics.
+welfare programs become more prominent in Indian politics. This becomes
+very important in the backdrop of most state level governments adopting
+women centric populist direct cash transfer schemes.
 
 Now an alliance named ‘Mahayuti’ comprising of Bharatiya Janata Party,
 Nationalist Congress Party, Shiv Sena and other minor parties were the
