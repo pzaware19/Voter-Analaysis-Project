@@ -522,7 +522,7 @@ methodology. The data tidying and import techniques I learned in week
 two were extremely important. I loaded all three CSV files using
 read_csv() and relied on structured naming for greater clarity. In order
 to match constituency wise female voter turnout with winning party
-results—a critical component of my analysis I was able to combine these
+results a critical component of my analysis I was able to combine these
 datasets using left_join(), as discussed in the Joins and scripts
 session. He The focus on visual communication in week two encouraged me
 to make deliberate stylistic decisions, such as cleaning axis labels for
