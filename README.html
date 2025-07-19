@@ -424,8 +424,7 @@ especially in regions like Amravati, Ratnagiri, Pune rural, and
 Vidarbha. This persistent gender turnout imbalance, particularly in
 rural and economically backward belts, highlights the continuing
 barriers to female political participation and raises questions about
-the equitable reach and impact of mobilization schemes like Laadki Bahin
-Yojana.
+the reach and impact of mobilization schemes like Laadki Bahin Yojana.
 
 The table shows that in only a small minority of Maharashtra’s 288
 constituencies did women outvote men and even then there is just a small
